@@ -2,6 +2,7 @@ import React, { useState, Children } from "react";
 import { TextArea } from "@neos-project/react-ui-components";
 import { injectNeosProps } from "../Helper/Neos";
 import * as stylex from "@stylexjs/stylex";
+import clsx from "clsx";
 
 const defaultOptions = {
     disabled: false,
@@ -37,6 +38,9 @@ const styles = stylex.create({
         opacity: focus ? 1 : 0.8,
         color: type ? `var(--colors-${type})` : null,
     }),
+    textarea: {
+        resize: "none",
+    },
 });
 
 function TextAreaWithCounter({ id, value, commit, className, options, i18nRegistry, onEnterKey, config, children }) {
@@ -100,7 +104,7 @@ function TextAreaWithCounter({ id, value, commit, className, options, i18nRegist
             <TextArea
                 id={id}
                 value={value === null ? "" : value}
-                className={className}
+                className={clsx(className, stylex(styles.textarea))}
                 onKeyPress={onKeyPress}
                 onChange={commit}
                 onFocus={() => {
