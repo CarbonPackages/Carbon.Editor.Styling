@@ -7,7 +7,15 @@ export function hasNoValue(value) {
     );
 }
 
-export function getNumberAndUnit(input, min, max, allowPercentage = false, allowEmpty = false) {
+export function getNumberAndUnit(
+    input,
+    min,
+    max,
+    allowPercentage = false,
+    allowEmpty = false,
+    minPercent = 0,
+    maxPercent = 100,
+) {
     const defaultUnit = "px";
     if (typeof input == "string") {
         const match = input.match(/^(-?\d*\.?\d+)(.*)$/);
@@ -20,8 +28,8 @@ export function getNumberAndUnit(input, min, max, allowPercentage = false, allow
             let value = parseFloat(match[1]);
             let unit = match[2];
             if (allowPercentage && unit.startsWith("%")) {
-                min = 0;
-                max = 100;
+                min = minPercent;
+                max = maxPercent;
                 unit = "%";
             } else if (unit.startsWith("rem") || unit.startsWith("em")) {
                 unit = "rem";

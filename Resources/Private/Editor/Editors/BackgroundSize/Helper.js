@@ -1,6 +1,16 @@
 import { getNumberAndUnit } from "../../Helper";
 
-export function fromContentRepoToEditor({ value, min, max, allowPercentage, allowContain, allowAuto, allowCover }) {
+export function fromContentRepoToEditor({
+    value,
+    min,
+    max,
+    minPercent,
+    maxPercent,
+    allowPercentage,
+    allowContain,
+    allowAuto,
+    allowCover,
+}) {
     if (allowAuto && value === "auto") {
         return {
             mode: "auto",
@@ -17,7 +27,15 @@ export function fromContentRepoToEditor({ value, min, max, allowPercentage, allo
         };
     }
 
-    const { value: size, unit: mode } = getNumberAndUnit(value, min, max, allowPercentage, false);
+    const { value: size, unit: mode } = getNumberAndUnit(
+        value,
+        min,
+        max,
+        allowPercentage,
+        false,
+        minPercent,
+        maxPercent,
+    );
 
     return {
         mode,

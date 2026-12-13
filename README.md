@@ -378,6 +378,8 @@ backgroundSize:
         allowAuto: true
         min: 1
         max: null
+        minPercent: 1
+        maxPercent: 100
 ```
 
 Examples of stored values:
@@ -399,11 +401,14 @@ auto
 | `allowAuto`       | `true`  | Allows `auto`.             |
 | `min`             | `1`     | Minimum pixel value.       |
 | `max`             | `null`  | Maximum pixel value.       |
+| `minPercent`      | `1`     | Minimum percentage value.  |
+| `maxPercent`      | `100`   | Maximum percentage value.  |
 | `disabled`        | `false` | Disables the editor.       |
 | `readonly`        | `false` | Makes the value read-only. |
 | `placeholder`     | `''`    | Placeholder text.          |
 
 At least one of `allowPixel`, `allowPercentage`, `allowContain`, `allowCover`, and `allowAuto` must be enabled.
+`minPercent` and `maxPercent` are used only for percentage values; `min` and `max` apply to pixel values.
 
 ## Timestamp
 

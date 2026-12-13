@@ -20,6 +20,8 @@ const defaultOptions = {
     allowContain: true,
     allowAuto: true,
     allowCover: true,
+    minPercent: 1,
+    maxPercent: 100,
 };
 
 const styles = stylex.create({
@@ -67,6 +69,8 @@ function BackgroundSize({ id, value, commit, options, highlight, i18nRegistry, o
         allowContain,
         allowAuto,
         allowCover,
+        minPercent,
+        maxPercent,
     } = {
         ...defaultOptions,
         ...config,
@@ -96,6 +100,8 @@ function BackgroundSize({ id, value, commit, options, highlight, i18nRegistry, o
             value,
             min,
             max,
+            minPercent,
+            maxPercent,
             allowPercentage,
             allowContain,
             allowAuto,
@@ -103,8 +109,8 @@ function BackgroundSize({ id, value, commit, options, highlight, i18nRegistry, o
         });
         setUnit(values.mode === "px" ? "px" : "%");
         setMode(values.mode);
-        const minVal = values.mode == "%" ? 1 : min;
-        const maxval = values.mode == "%" ? 100 : max;
+        const minVal = values.mode == "%" ? minPercent : min;
+        const maxval = values.mode == "%" ? maxPercent : max;
         const sizeVal = limitToMinMax(values.size || 100, minVal, maxval);
         setSize(sizeVal);
         setMinInput(minVal);
@@ -115,9 +121,9 @@ function BackgroundSize({ id, value, commit, options, highlight, i18nRegistry, o
     useEffect(() => {
         if (mode === "%") {
             setUnit(mode);
-            setMinInput(1);
-            setMaxInput(100);
-            const newSize = limitToMinMax(size, 1, 100);
+            setMinInput(minPercent);
+            setMaxInput(maxPercent);
+            const newSize = limitToMinMax(size, minPercent, maxPercent);
             setSize(newSize);
             commitIfChanged(`${newSize}${mode}`);
             setIsLength(true);
